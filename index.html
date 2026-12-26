@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zadi | Every credit card you own, one app that thinks about all of them</title>
-<meta name="description" content="Zadi brings your UAE credit cards from every bank into one app: what you owe, when it is due, which card to swipe, and what your rewards are really worth. In private beta.">
-<meta property="og:title" content="Zadi | One app for every credit card you own">
-<meta property="og:description" content="See every card from every bank in one place. Due-date reminders, the best card for each purchase, and the rewards you are missing, counted in dirhams.">
+<title>Zadi | Know which card to use before you pay</title>
+<meta name="description" content="Zadi keeps your UAE credit cards from every bank in one app. It ranks them for each purchase and lists every due date in one place. In private beta.">
+<link rel="canonical" href="https://zadi.ae/">
+<meta name="theme-color" content="#D44418">
+<meta property="og:title" content="Zadi | Know which card to use before you pay">
+<meta property="og:description" content="Your UAE credit cards from every bank in one app: the best card for each purchase, and every due date in one list.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zadi.ae">
 <meta property="og:image" content="https://zadi.ae/assets/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Zadi: every card you own, one app that thinks about all of them.">
+<meta property="og:image:alt" content="Zadi: know which card to use before you pay.">
 <meta property="og:site_name" content="Zadi">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://zadi.ae/assets/og-card.jpg">
@@ -20,718 +22,352 @@
 <link rel="apple-touch-icon" href="assets/zadi-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans+Arabic:wght@600&family=Plus+Jakarta+Sans:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Zadi","url":"https://zadi.ae","logo":"https://zadi.ae/assets/zadi-mark.png","email":"hello@zadi.ae","description":"A bank-agnostic credit card app for UAE residents.","address":{"@type":"PostalAddress","addressCountry":"AE"}}
 </script>
-<style>
-  :root{
-    --ink:#14233C; --ink-soft:#4E5D6E; --ink-mute:#6B7784;
-    --paper:#FAF8F4; --paper-2:#F2EFE9; --card:#FFFFFF;
-    --coral:#D44418; --coral-deep:#C1370D; --coral-light:#FF8274; --coral-wash:#FBEAE4;
-    --line:rgba(20,35,60,.12); --line-dark:rgba(250,248,244,.14);
-    --ivory:#FAF8F4; --ivory-mute:#A9B3BF;
-    --radius:20px; --wrap:1120px;
-    --nav-h:72px; --section-pad:clamp(72px,9vw,120px); --anchor-gap:48px;
-    --font-display:"Fraunces",Georgia,serif;
-    --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  }
-  *{box-sizing:border-box; margin:0}
-  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
-  body{
-    font-family:var(--font-body); font-size:17px; line-height:1.7;
-    color:var(--ink); background:var(--paper);
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
-  img{max-width:100%; height:auto; display:block}
-  a{color:var(--coral-deep)}
-  .wrap{max-width:var(--wrap); margin-inline:auto; padding-inline:24px}
-
-  h1,h2,h3{font-family:var(--font-display); font-weight:600; line-height:1.12; letter-spacing:-0.01em}
-  p,li{text-wrap:pretty}
-  h1{font-size:clamp(2.5rem,5.6vw,4.1rem)}
-  h2{font-size:clamp(1.9rem,3.6vw,2.75rem)}
-  h3{font-size:1.35rem}
-  .kicker{
-    font-size:.82rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-    color:var(--coral-deep); margin-bottom:16px;
-  }
-  .dark .kicker{color:var(--coral-light)}
-  .lead{font-size:clamp(1.1rem,1.6vw,1.25rem); color:var(--ink-soft); max-width:62ch}
-  .dark{background:var(--ink); color:var(--ivory)}
-  .dark .lead{color:var(--ivory-mute)}
-  /* Anchor landing must not depend on a section's own top padding, or clicking
-     a nav link drops the heading in a different place per section. The offset
-     cancels the padding, so every heading lands --anchor-gap below the nav. */
-  section{
-    padding-block:var(--section-pad);
-    scroll-margin-top:calc(var(--nav-h) + var(--anchor-gap) - var(--section-pad));
-  }
-  /* Scrolling settles on section starts. proximity, not mandatory: several
-     sections run taller than the viewport, and mandatory snapping fights the
-     reader mid-section. Snapping honours scroll-margin-top, so a snapped
-     section lands exactly where clicking its nav link lands it. */
-  html{scroll-snap-type:y proximity}
-  section{scroll-snap-align:start}
-  /* Sections that run straight into the next one drop their bottom padding
-     instead of the next section's top padding, keeping the rhythm identical
-     while every section keeps a uniform top padding for anchoring. */
-  #problem, #security{padding-bottom:0}
-
-  /* buttons */
-  .btn{
-    display:inline-flex; align-items:center; gap:10px; padding:14px 26px;
-    border-radius:999px; font-weight:600; font-size:.98rem; text-decoration:none;
-    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
-  }
-  .btn:hover{transform:translateY(-1px)}
-  .btn-coral{background:var(--coral); color:#FFFFFF; box-shadow:0 10px 28px rgba(212,68,24,.35)}
-  .btn-coral:hover{background:#C1370D}
-  .btn-ghost{border:1px solid var(--line); color:var(--ink)}
-  .dark .btn-ghost{border-color:var(--line-dark); color:var(--ivory)}
-  .btn svg{flex-shrink:0}
-
-  /* ============ nav ============ */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(250,248,244,.85); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid transparent; transition:border-color .2s ease, box-shadow .2s ease;
-  }
-  header.scrolled{border-color:var(--line); box-shadow:0 4px 24px rgba(20,35,60,.06)}
-  .nav{display:flex; align-items:center; gap:32px; height:72px}
-  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); margin-inline-end:auto}
-  .brand img{width:34px; height:34px; border-radius:9px}
-  .brand strong{font-family:var(--font-display); font-size:1.35rem; font-weight:600}
-  .nav-links{display:flex; gap:28px}
-  .nav-links a{color:var(--ink-soft); text-decoration:none; font-size:.97rem; font-weight:500}
-  .nav-links a:hover{color:var(--ink)}
-  .nav .btn{padding:10px 20px; font-size:.9rem}
-  .menu-btn{display:none; background:none; border:0; padding:8px; cursor:pointer; color:var(--ink)}
-  .mobile-panel{display:none}
-  @media (max-width:860px){
-    .nav-links{display:none}
-    .menu-btn{display:block}
-    .nav{gap:14px}
-    .mobile-panel{
-      display:none; position:absolute; inset-inline:0; top:72px; background:var(--paper);
-      border-bottom:1px solid var(--line); padding:10px 24px 22px;
-    }
-    header.open .mobile-panel{display:block}
-    .mobile-panel a{display:block; padding:13px 4px; text-decoration:none; color:var(--ink); font-weight:500; border-bottom:1px solid var(--line)}
-    .mobile-panel a:last-child{border-bottom:0}
-  }
-
-  /* ============ hero ============ */
-  .hero{position:relative; overflow:hidden; padding-block:clamp(48px,6vw,88px) 0}
-  .hero::before{
-    content:""; position:absolute; width:720px; height:720px; border-radius:50%;
-    background:radial-gradient(closest-side, rgba(212,68,24,.22), transparent 70%);
-    top:-180px; inset-inline-end:-160px; pointer-events:none;
-  }
-  /* start, not center: the phone is ~645px tall, so centering the copy against
-     it pushed the headline 157px below the nav and shoved the buttons toward
-     the fold on a laptop. Both columns now begin at the same y. */
-  .hero-grid{display:grid; grid-template-columns:1.04fr .96fr; gap:56px; align-items:start; position:relative}
-  .hero-badge{
-    display:inline-flex; align-items:center; gap:9px; padding:7px 15px; border-radius:999px;
-    border:1px solid var(--line-dark); font-size:.9rem; color:var(--ivory-mute); margin-bottom:26px;
-  }
-  .hero-badge .dot{width:7px; height:7px; border-radius:50%; background:var(--coral-light); box-shadow:0 0 10px var(--coral-light)}
-  .hero h1 .accent{color:var(--coral-light); font-style:italic}
-  .hero .lead{margin-top:22px}
-  .hero-ctas{display:flex; flex-wrap:wrap; gap:14px; margin-top:34px}
-  .hero-meta{margin-top:26px; font-size:.95rem; color:var(--ivory-mute); display:flex; flex-wrap:wrap; gap:6px 0}
-  .hero-meta span{white-space:nowrap}
-  .hero-meta span:not(:last-child)::after{content:"\00B7"; margin-inline:10px; color:var(--coral-light)}
-
-  .hero-visual{position:relative; display:flex; justify-content:center; padding-bottom:64px}
-  .phone{
-    width:min(310px,78vw); background:#0B1220; border-radius:46px; padding:11px;
-    box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(250,248,244,.08);
-    position:relative; z-index:2;
-  }
-  .phone img{border-radius:36px}
-  .chip{
-    position:absolute; z-index:3; background:var(--card); color:var(--ink);
-    border-radius:14px; padding:11px 16px; font-size:.88rem; font-weight:600;
-    box-shadow:0 16px 40px rgba(0,0,0,.35); display:flex; align-items:center; gap:9px;
-    animation:float 7s ease-in-out infinite;
-  }
-  .chip small{display:block; font-weight:500; color:var(--ink-mute); font-size:.8rem; line-height:1.3}
-  .chip .ico{width:32px; height:32px; border-radius:9px; background:var(--coral-wash); display:grid; place-items:center; color:var(--coral-deep); flex-shrink:0}
-  .chip-1{top:6.5%; inset-inline-start:max(0px, calc(50% - 300px)); animation-delay:0s}
-  .chip-2{bottom:24%; inset-inline-end:max(0px, calc(50% - 290px)); animation-delay:3.5s}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-  /* Short laptop viewports: tighten the hero so the primary action stays
-     above the fold instead of being clipped by a few pixels. */
-  @media (min-width:961px) and (max-height:850px){
-    .hero{padding-block:44px 0}
-    .hero h1{font-size:clamp(2.3rem,4.4vw,3.5rem)}
-    .hero .lead{margin-top:16px}
-    .hero-ctas{margin-top:26px}
-    .hero-meta{margin-top:20px}
-  }
-
-  @media (max-width:960px){
-    .hero-grid{grid-template-columns:1fr; gap:40px}
-    .hero-visual{padding-bottom:48px}
-  }
-
-  /* stat band */
-  .stats{border-top:1px solid var(--line-dark); position:relative}
-  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:32px; padding-block:38px}
-  .stat b{display:block; font-family:var(--font-display); font-size:clamp(1.7rem,2.6vw,2.2rem); font-weight:600; color:var(--coral-light)}
-  .stat span{font-size:.95rem; color:var(--ivory-mute); line-height:1.5; display:block; margin-top:4px}
-  .stats .src{padding-bottom:20px; font-size:.8rem; color:rgba(169,179,191,.85)}
-  @media (max-width:860px){.stats-grid{grid-template-columns:repeat(2,1fr); gap:24px 20px; padding-block:30px}}
-
-  /* ============ problem ============ */
-  .problem-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:52px}
-  .p-card{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:30px 28px;
-  }
-  .p-card .ico{width:44px; height:44px; border-radius:13px; background:var(--coral-wash); color:var(--coral-deep); display:grid; place-items:center; margin-bottom:18px}
-  .p-card h3{font-size:1.28rem; margin-bottom:9px}
-  .p-card p{font-size:1.0625rem; color:var(--ink-soft)}
-  @media (max-width:860px){.problem-cards{grid-template-columns:1fr}}
-
-  /* ============ features ============ */
-  .feature-row{
-    display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(36px,5vw,64px);
-    align-items:center; padding-block:clamp(44px,6vw,72px);
-  }
-  .feature-row+.feature-row{border-top:1px solid var(--line)}
-  /* Mirrored rows swap the phone to the start; the wide column must follow the
-     copy across, or the text ends up in the narrow half. */
-  .feature-row:nth-child(even){grid-template-columns:1fr 1.25fr}
-  .feature-row:nth-child(even) .f-visual{order:-1}
-  .f-visual{display:flex; justify-content:center}
-  .f-visual .phone{
-    width:min(280px,74vw); box-shadow:0 30px 70px rgba(20,35,60,.18), 0 0 0 1px rgba(20,35,60,.05);
-  }
-  .f-copy h3{font-size:clamp(1.45rem,2.4vw,1.9rem); margin-bottom:14px}
-  .f-copy>p{color:var(--ink-soft)}
-  .f-list{list-style:none; padding:0; margin-top:22px; display:grid; gap:12px}
-  .f-list li{display:flex; gap:12px; align-items:flex-start; font-size:1.0625rem; color:var(--ink-soft)}
-  .f-list svg{flex-shrink:0; margin-top:3px; color:var(--coral)}
-  .rtl-sample{
-    margin-top:22px; padding:16px 20px; background:var(--paper-2); border-radius:14px;
-    font-size:1.1rem; direction:rtl; text-align:right; color:var(--ink);
-  }
-  .rtl-sample small{display:block; direction:ltr; text-align:left; color:var(--ink-mute); font-size:.85rem; margin-top:6px}
-  @media (max-width:860px){
-    /* Must repeat the nth-child(even) selector: it outweighs a bare
-       .feature-row on specificity, so without this the mirrored rows kept
-       their two-column split on phones and squeezed the text to one word
-       per line with the phone clipped off-screen. */
-    .feature-row, .feature-row:nth-child(even){grid-template-columns:1fr; gap:32px}
-    .feature-row:nth-child(even) .f-visual{order:0}
-    .f-visual .phone{width:min(260px,72vw)}
-  }
-
-  /* ============ steps ============ */
-  .steps{background:var(--paper-2)}
-  .steps-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:52px}
-  .step{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:32px 28px; position:relative}
-  .step .num{
-    font-family:var(--font-display); font-size:2.6rem; font-weight:600; color:var(--coral-deep);
-    line-height:1; margin-bottom:16px;
-  }
-  .step h3{font-size:1.28rem; margin-bottom:9px}
-  .step p{font-size:1.0625rem; color:var(--ink-soft)}
-  .steps-note{
-    margin-top:34px; padding:20px 26px; border-inline-start:3px solid var(--coral-deep);
-    background:var(--coral-wash); border-radius:0 14px 14px 0; font-size:.95rem; color:var(--ink-soft); max-width:760px;
-  }
-  @media (max-width:860px){.steps-grid{grid-template-columns:1fr}}
-
-  /* ============ demo ============ */
-  .demo video{width:100%; border-radius:var(--radius); border:1px solid var(--line-dark); background:#000; margin-top:44px}
-  /* The vertical cut is 9:16: full width would tower past the screen, so it
-     stands at a phone-like height, centred. */
-  .demo video.portrait{width:auto; max-width:100%; max-height:80vh; margin-inline:auto; display:block}
-
-  /* ============ security ============ */
-  .sec-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:52px}
-  .sec-card{border:1px solid var(--line); background:var(--card); border-radius:var(--radius); padding:30px 28px; display:flex; gap:20px}
-  .sec-card .ico{width:46px; height:46px; border-radius:13px; background:var(--ink); color:var(--coral-light); display:grid; place-items:center; flex-shrink:0}
-  .sec-card h3{font-size:1.24rem; margin-bottom:8px}
-  .sec-card p{font-size:1.0625rem; color:var(--ink-soft)}
-  @media (max-width:860px){.sec-grid{grid-template-columns:1fr}}
-
-  /* ============ team ============ */
-  .team-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:52px}
-  .t-card{border:1px solid var(--line); background:var(--card); border-radius:var(--radius); padding:34px 30px}
-  .t-card img{width:88px; height:88px; border-radius:50%; margin-bottom:20px}
-  .t-card h3{font-size:1.25rem}
-  .t-card .role{color:var(--coral-deep); font-size:.85rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; margin:5px 0 14px}
-  .t-card p{font-size:1.0625rem; color:var(--ink-soft)}
-  .t-card a{font-size:.95rem; font-weight:600; display:inline-block; margin-top:14px}
-  @media (max-width:720px){.team-grid{grid-template-columns:1fr}}
-
-  /* ============ faq ============ */
-  .faq{background:var(--paper-2)}
-  .faq-list{margin-top:44px; max-width:820px}
-  .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{
-    cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;
-    gap:20px; padding:22px 4px; font-weight:600; font-size:1.12rem;
-  }
-  .faq summary::-webkit-details-marker{display:none}
-  /* The + is drawn, not typed. As a text glyph it centred on the font's em box
-     rather than on its own ink, which left it 3.8px low in a 26px circle, and
-     the 45deg rotation turned that into a diagonal shift on the x. Two bars
-     positioned from the centre are exact whatever the font does. */
-  .faq summary .mark{
-    flex-shrink:0; width:26px; height:26px; border-radius:50%; border:1px solid var(--line);
-    position:relative; transition:transform .2s ease;
-  }
-  .faq summary .mark::before,
-  .faq summary .mark::after{
-    content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    background:var(--coral-deep); border-radius:1px;
-  }
-  .faq summary .mark::before{width:9px; height:1.5px}
-  .faq summary .mark::after{width:1.5px; height:9px}
-  .faq details[open] summary .mark{transform:rotate(45deg)}
-  .faq details p{padding:0 4px 24px; color:var(--ink-soft); font-size:1.0625rem; max-width:70ch}
-
-  /* ============ cta ============ */
-  .cta{text-align:center; position:relative; overflow:hidden}
-  .cta::before{
-    content:""; position:absolute; width:640px; height:640px; border-radius:50%;
-    background:radial-gradient(closest-side, rgba(212,68,24,.18), transparent 70%);
-    bottom:-320px; left:50%; transform:translateX(-50%); pointer-events:none;
-  }
-  .cta h2{font-size:clamp(2.1rem,4.4vw,3.2rem)}
-  .cta h2 em{color:var(--coral-light)}
-  .cta .lead{margin:20px auto 0}
-  .cta .btn{margin-top:36px}
-  .cta .fine{margin-top:18px; font-size:.92rem; color:var(--ivory-mute)}
-
-  /* ============ footer ============ */
-  footer{background:var(--ink); color:var(--ivory-mute); border-top:1px solid var(--line-dark)}
-  .foot{display:flex; flex-wrap:wrap; gap:32px; justify-content:space-between; padding-block:44px; font-size:.95rem}
-  .foot .brand{color:var(--ivory)}
-  .foot-col p{max-width:38ch; margin-top:12px}
-  .foot a{color:var(--ivory-mute)}
-  .foot a:hover{color:var(--ivory)}
-  .legal{border-top:1px solid var(--line-dark); padding-block:22px; font-size:.85rem; color:rgba(169,179,191,.85)}
-  .legal a{color:inherit}
-  .legal a:hover{color:var(--ivory)}
-
-  /* reveal */
-  .reveal{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease}
-  .reveal.in{opacity:1; transform:none}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .reveal{opacity:1; transform:none; transition:none}
-    .chip{animation:none}
-  }
-</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- The UAE dirham symbol, as drawn in src/components/DirhamSign.tsx. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dirham" viewBox="0 0 1000 870"><path d="m88.3 1c0.4 0.6 2.6 3.3 4.7 5.9 15.3 18.2 26.8 47.8 33 85.1 4.1 24.5 4.3 32.2 4.3 125.6v87h-41.8c-38.2 0-42.6-0.2-50.1-1.7-11.8-2.5-24-9.2-32.2-17.8-6.5-6.9-6.3-7.3-5.9 13.6 0.5 17.3 0.7 19.2 3.2 28.6 4 14.9 9.5 26 17.8 35.9 11.3 13.6 22.8 21.2 39.2 26.3 3.5 1 10.9 1.4 37.1 1.6l32.7 0.5v43.3 43.4l-46.1-0.3-46.3-0.3-8-3.2c-9.5-3.8-13.8-6.6-23.1-14.9l-6.8-6.1 0.4 19.1c0.5 17.7 0.6 19.7 3.1 28.7 8.7 31.8 29.7 54.5 57.4 61.9 6.9 1.9 9.6 2 38.5 2.4l30.9 0.4v89.6c0 54.1-0.3 94-0.8 100.8-0.5 6.2-2.1 17.8-3.5 25.9-6.5 37.3-18.2 65.4-35 83.6l-3.4 3.7h169.1c101.1 0 176.7-0.4 187.8-0.9 19.5-1 63-5.3 72.8-7.4 3.1-0.6 8.9-1.5 12.7-2.1 8.1-1.2 21.5-4 40.8-8.9 27.2-6.8 52-15.3 76.3-26.1 7.6-3.4 29.4-14.5 35.2-18 3.1-1.8 6.8-4 8.2-4.7 3.9-2.1 10.4-6.3 19.9-13.1 4.7-3.4 9.4-6.7 10.4-7.4 4.2-2.8 18.7-14.9 25.3-21 25.1-23.1 46.1-48.8 62.4-76.3 2.3-4 5.3-9 6.6-11.1 3.3-5.6 16.9-33.6 18.2-37.8 0.6-1.9 1.4-3.9 1.8-4.3 2.6-3.4 17.6-50.6 19.4-60.9 0.6-3.3 0.9-3.8 3.4-4.3 1.6-0.3 24.9-0.3 51.8-0.1 53.8 0.4 53.8 0.4 65.7 5.9 6.7 3.1 8.7 4.5 16.1 11.2 9.7 8.7 8.8 10.1 8.2-11.7-0.4-12.8-0.9-20.7-1.8-23.9-3.4-12.3-4.2-14.9-7.2-21.1-9.8-21.4-26.2-36.7-47.2-44l-8.2-3-33.4-0.4-33.3-0.5 0.4-11.7c0.4-15.4 0.4-45.9-0.1-61.6l-0.4-12.6 44.6-0.2c38.2-0.2 45.3 0 49.5 1.1 12.6 3.5 21.1 8.3 31.5 17.8l5.8 5.4v-14.8c0-17.6-0.9-25.4-4.5-37-7.1-23.5-21.1-41-41.1-51.8-13-7-13.8-7.2-58.5-7.5-26.2-0.2-39.9-0.6-40.6-1.2-0.6-0.6-1.1-1.6-1.1-2.4 0-0.8-1.5-7.1-3.5-13.9-23.4-82.7-67.1-148.4-131-197.1-8.7-6.7-30-20.8-38.6-25.6-3.3-1.9-6.9-3.9-7.8-4.5-4.2-2.3-28.3-14.1-34.3-16.6-3.6-1.6-8.3-3.6-10.4-4.4-35.3-15.3-94.5-29.8-139.7-34.3-7.4-0.7-17.2-1.8-21.7-2.2-20.4-2.3-48.7-2.6-209.4-2.6-135.8 0-169.9 0.3-169.4 1zm330.7 43.3c33.8 2 54.6 4.6 78.9 10.5 74.2 17.6 126.4 54.8 164.3 117 3.5 5.8 18.3 36 20.5 42.1 10.5 28.3 15.6 45.1 20.1 67.3 1.1 5.4 2.6 12.6 3.3 16 0.7 3.3 1 6.4 0.7 6.7-0.5 0.4-100.9 0.6-223.3 0.5l-222.5-0.2-0.3-128.5c-0.1-70.6 0-129.3 0.3-130.4l0.4-1.9h71.1c39 0 78 0.4 86.5 0.9zm297.5 350.3c0.7 4.3 0.7 77.3 0 80.9l-0.6 2.7-227.5-0.2-227.4-0.3-0.2-42.4c-0.2-23.3 0-42.7 0.2-43.1 0.3-0.5 97.2-0.8 227.7-0.8h227.2zm-10.2 171.7c0.5 1.5-1.9 13.8-6.8 33.8-5.6 22.5-13.2 45.2-20.9 62-3.8 8.6-13.3 27.2-15.6 30.7-1.1 1.6-4.3 6.7-7.1 11.2-18 28.2-43.7 53.9-73 72.9-10.7 6.8-32.7 18.4-38.6 20.2-1.2 0.3-2.5 0.9-3 1.3-0.7 0.6-9.8 4-20.4 7.8-19.5 6.9-56.6 14.4-86.4 17.5-19.3 1.9-22.4 2-96.7 2h-76.9v-129.7-129.8l220.9-0.4c121.5-0.2 221.6-0.5 222.4-0.7 0.9-0.1 1.8 0.5 2.1 1.2z"/></symbol></svg>
 
-<header id="top">
-  <div class="wrap nav">
-    <a class="brand" href="#top">
-      <img src="assets/zadi-mark.png" alt="">
-      <strong>Zadi</strong>
-    </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#product">Product</a>
+<header class="top" id="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#top"><svg viewBox="0 0 112 112" aria-hidden="true"><rect class="field" width="112" height="112" rx="26"/><rect x="27" y="14" width="58" height="40" rx="9" fill="#FAF8F4" opacity=".35"/><rect x="27" y="28" width="58" height="40" rx="9" fill="#FAF8F4" opacity=".6"/><rect x="27" y="42" width="58" height="40" rx="9" fill="#FAF8F4"/></svg>Zadi</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#product">Rewards</a>
+      <a href="#due">Due dates</a>
       <a href="#how">How it works</a>
       <a href="#security">Security</a>
-      <a href="#team">Team</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq">Questions</a>
     </nav>
-    <a class="btn btn-coral" href="join.html">Get early access</a>
-    <button class="menu-btn" aria-label="Menu" aria-expanded="false">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <a class="btn btn-small" href="#join">Get early access</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
     </button>
-  </div>
-  <div class="mobile-panel">
-    <a href="#product">Product</a>
-    <a href="#how">How it works</a>
-    <a href="#security">Security</a>
-    <a href="#team">Team</a>
-    <a href="#faq">FAQ</a>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-<!-- ================= HERO ================= -->
-<div class="dark hero">
+<div class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="hero-badge"><span class="dot"></span> In private beta across the UAE</span>
-      <h1>Every card you own, one app that <span class="accent">thinks</span> about all of them.</h1>
-      <p class="lead">
-        Zadi brings your credit cards from every bank into one place: what you owe,
-        when it is due, which card to swipe, and what your rewards are really worth.
-      </p>
-      <div class="hero-ctas">
-        <a class="btn btn-coral" href="join.html">
-          Get early access
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#demo">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-          Watch the demo
-        </a>
+      <h1>Know which card to use before you pay.</h1>
+      <p class="hero-sub">Zadi keeps your UAE credit cards from every bank in one app. It ranks them for each purchase and lists every due date in one place.</p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="#join">Get early access</a>
+        <a class="link" href="#demo">Watch the demo</a>
       </div>
-      <p class="hero-meta">
-        <span>Free during beta</span><span>iPhone and Android</span><span>English and <span lang="ar">العربية</span></span>
-      </p>
+      <p class="hero-meta">Free during the private beta.<br>iPhone and Android, in English and Arabic.</p>
     </div>
-    <div class="hero-visual">
-      <div class="chip chip-1">
-        <span class="ico">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-        </span>
-        <span>Emirates NBD due in 13 days<small>Reminder set, AED 252</small></span>
+
+    <div class="picker" id="picker">
+      <fieldset>
+        <legend>What are you buying?</legend>
+        <div class="chips">
+          <button class="chip" type="button" data-cat="groceries" aria-pressed="true">Groceries</button>
+          <button class="chip" type="button" data-cat="dining" aria-pressed="false">Dining</button>
+          <button class="chip" type="button" data-cat="shopping" aria-pressed="false">Shopping</button>
+          <button class="chip" type="button" data-cat="travel" aria-pressed="false">Travel</button>
+        </div>
+      </fieldset>
+      <div class="amount">
+        <label for="amt">How much?</label>
+        <output class="mono money" for="amt"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span id="amt-out">450</span></output>
+        <input id="amt" type="range" min="50" max="3000" step="50" value="450">
       </div>
-      <div class="chip chip-2">
-        <span class="ico">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L20 10l-6.1 1.4L12 17l-1.9-5.6L4 10l6.1-1.4z"/></svg>
-        </span>
-        <span>Use the Mashreq card<small>3% cashback on shopping</small></span>
-      </div>
-      <div class="phone"><img src="assets/home.png" alt="Zadi home screen: spend this month, credit used, and due dates across four banks" width="1290" height="2796" fetchpriority="high"></div>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="wrap">
-      <div class="stats-grid">
-        <div class="stat"><b>43%</b><span>of UAE consumers hold two or more credit cards</span></div>
-        <div class="stat"><b>20+</b><span>banks issuing over 200 card products</span></div>
-        <div class="stat"><b>AED 230+</b><span>the fee for one missed due date, before interest</span></div>
-        <div class="stat"><b>12 to 24</b><span>months before typical reward points expire</span></div>
-      </div>
-      <p class="src">Sources: YouGov UAE survey; published UAE bank fee schedules and reward program terms.</p>
+      <ol class="stack" aria-hidden="true">
+          <li class="tile" data-card="fab" style="--p:0">
+            <span class="tile-top"><span class="tile-bank">First Abu Dhabi Bank</span><span class="tile-small mono money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span data-back>2.25</span></span><span class="tile-tag">Use this card</span></span>
+            <span class="tile-back mono"><span class="money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span data-back>2.25</span></span><small>back</small></span>
+            <span class="tile-foot"><span class="mono">•••• 1199</span><span data-rate>0.5% cashback</span></span>
+          </li>
+          <li class="tile" data-card="enbd" style="--p:1">
+            <span class="tile-top"><span class="tile-bank">Emirates NBD</span><span class="tile-small mono money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span data-back>2.70</span></span><span class="tile-tag">Use this card</span></span>
+            <span class="tile-back mono"><span class="money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span data-back>2.70</span></span><small>back</small></span>
+            <span class="tile-foot"><span class="mono">•••• 4821</span><span data-rate>1 mile per dirham</span></span>
+          </li>
+          <li class="tile" data-card="mash" style="--p:2">
+            <span class="tile-top"><span class="tile-bank">Mashreq</span><span class="tile-small mono money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span data-back>4.50</span></span><span class="tile-tag">Use this card</span></span>
+            <span class="tile-back mono"><span class="money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span data-back>4.50</span></span><small>back</small></span>
+            <span class="tile-foot"><span class="mono">•••• 7745</span><span data-rate>1% cashback</span></span>
+          </li>
+          <li class="tile is-best" data-card="adcb" style="--p:3">
+            <span class="tile-top"><span class="tile-bank">ADCB</span><span class="tile-small mono money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span data-back>18.00</span></span><span class="tile-tag">Use this card</span></span>
+            <span class="tile-back mono"><span class="money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span><span data-back>18.00</span></span><small>back</small></span>
+            <span class="tile-foot"><span class="mono">•••• 6307</span><span data-rate>4% cashback</span></span>
+          </li>
+      </ol>
+      <p class="answer" role="status" id="answer">ADCB pays the most here: AED 18.00 back on AED 450. First Abu Dhabi Bank would pay AED 2.25.</p>
+      <p class="note">An example wallet with example rates. Miles are valued at an estimate. Information, not financial advice.</p>
     </div>
   </div>
 </div>
 
-<!-- ================= PROBLEM ================= -->
-<section id="problem">
+<div class="sheet">
+
+<section class="section" id="product">
+  <div class="wrap ledger-grid">
+    <div class="ledger-copy">
+      <h2>No bank can show you a card it didn't issue.</h2>
+      <p class="lede">Each banking app covers its own cards, so nobody tells you when another one in your wallet would have paid more. Zadi goes back over your spending and counts the difference in dirhams.</p>
+    </div>
+    <div>
+      <table class="ledger">
+        <caption>Four purchases on the wrong card</caption>
+        <thead>
+          <tr><th scope="col">Purchase</th><th scope="col" class="num wide">Amount</th><th scope="col" class="wide used">Card used</th><th scope="col" class="num">Missed</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Sharaf DG<span class="small">AED 2,249 on First Abu Dhabi Bank</span></th><td class="num mono wide">2,249</td><td class="used wide">First Abu Dhabi Bank</td><td class="num mono">56.22</td></tr>
+          <tr><th scope="row">Jumbo Electronics<span class="small">AED 1,799 on ADCB</span></th><td class="num mono wide">1,799</td><td class="used wide">ADCB</td><td class="num mono">35.98</td></tr>
+          <tr><th scope="row">IKEA<span class="small">AED 612 on ADCB</span></th><td class="num mono wide">612</td><td class="used wide">ADCB</td><td class="num mono">12.24</td></tr>
+          <tr><th scope="row">IKEA<span class="small">AED 540 on ADCB</span></th><td class="num mono wide">540</td><td class="used wide">ADCB</td><td class="num mono">10.80</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Rewards missed</th><td class="wide"></td><td class="wide"></td><td class="num mono money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span>115.24</td></tr>
+        </tfoot>
+      </table>
+      <p class="source ledger-note">From the example wallet: 14 shopping purchases over six months. Mashreq paid 3% on shopping and was the better card each time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="due">
   <div class="wrap">
-    <p class="kicker reveal">The problem</p>
-    <h2 class="reveal">No bank can show you a card it didn't issue.</h2>
-    <p class="lead reveal" style="margin-top:18px">
-      A multi-card wallet in the UAE usually spans two or three banks. Each app shows its own
-      slice, so the full picture lives in your head. That is where the money leaks.
-    </p>
-    <div class="problem-cards">
-      <div class="p-card reveal">
-        <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
-        <h3>Missed due dates</h3>
-        <p>One forgotten date costs AED 230 to 300 in fees, and interest at 30 to 48% APR backdated to the day you spent.</p>
+    <div class="due-head">
+      <h2>Four banks, four due dates, one list.</h2>
+      <p class="lede">Every card closes and falls due on its own day. Zadi lines them up and starts flagging each payment a week before it is due.</p>
+    </div>
+    <div class="cycles">
+      <div class="cycle is-scale" aria-hidden="true">
+        <span class="cycle-name"></span>
+        <span class="scale"><span style="grid-column:1/span 10">This month</span><span style="grid-column:31/span 10">Next month</span></span>
       </div>
-      <div class="p-card reveal">
-        <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/></svg></span>
-        <h3>The wrong card</h3>
-        <p>Reward rates differ by card and by category. Paying with whichever card is on top quietly costs real dirhams every month.</p>
-      </div>
-      <div class="p-card reveal">
-        <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span>
-        <h3>Rewards nobody counts</h3>
-        <p>No statement shows the gap between what you earned and what the right card would have earned. Points are real money, and they lapse in 12 to 24 months whether or not you noticed.</p>
+      <ol style="padding:0; list-style:none">
+      <li class="cycle" style="--c:var(--enbd-1)">
+        <span class="cycle-name">Emirates NBD</span>
+        <span class="cycle-row" aria-hidden="true"><span class="start" style="grid-column:5/span 12">closes 5</span><span class="bar" style="grid-column:5/16"></span><span class="bar warn" style="grid-column:16/23"></span><span class="stop mono" style="grid-column:22/23">22</span></span>
+        <span class="sr">Statement closes on day 5. Payment is due on day 22.</span>
+      </li>
+      <li class="cycle" style="--c:var(--adcb-1)">
+        <span class="cycle-name">ADCB</span>
+        <span class="cycle-row" aria-hidden="true"><span class="start" style="grid-column:10/span 12">closes 10</span><span class="bar" style="grid-column:10/22"></span><span class="bar warn" style="grid-column:22/29"></span><span class="stop mono" style="grid-column:28/29">28</span></span>
+        <span class="sr">Statement closes on day 10. Payment is due on day 28.</span>
+      </li>
+      <li class="cycle" style="--c:var(--fab-1)">
+        <span class="cycle-name">First Abu Dhabi Bank</span>
+        <span class="cycle-row" aria-hidden="true"><span class="start" style="grid-column:15/span 12">closes 15</span><span class="bar" style="grid-column:15/27"></span><span class="bar warn" style="grid-column:27/34"></span><span class="stop mono" style="grid-column:33/34">3</span></span>
+        <span class="sr">Statement closes on day 15. Payment is due on day 3 of the next month.</span>
+      </li>
+      <li class="cycle" style="--c:var(--mash-1)">
+        <span class="cycle-name">Mashreq</span>
+        <span class="cycle-row" aria-hidden="true"><span class="start" style="grid-column:20/span 12">closes 20</span><span class="bar" style="grid-column:20/32"></span><span class="bar warn" style="grid-column:32/39"></span><span class="stop mono" style="grid-column:38/39">8</span></span>
+        <span class="sr">Statement closes on day 20. Payment is due on day 8 of the next month.</span>
+      </li>
+      </ol>
+      <ul class="key" aria-hidden="true">
+        <li><i></i>Statement closed</li>
+        <li><i class="warn"></i>Zadi flags it</li>
+        <li><b class="mono">8</b>Payment due</li>
+      </ul>
+    </div>
+    <div class="fact">
+      <span class="mono money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span>230 <small>to</small> 300</span>
+      <div>
+        <p>is the fee for one forgotten date. Interest comes on top, at 30 to 48% a year, counted back to the day you spent.</p>
+        <p class="source">Source: published UAE bank fee schedules.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= FEATURES ================= -->
-<section id="product">
-  <div class="wrap">
-    <p class="kicker reveal">The product</p>
-    <h2 class="reveal">One place that understands your whole wallet.</h2>
-
-    <div class="feature-row">
-      <div class="f-copy reveal">
-        <h3>The whole picture, on one screen</h3>
-        <p>Open Zadi and see what a bank app can never show you: everything, together.</p>
-        <ul class="f-list">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Combined spend and credit used across every bank</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Every due date in one list, with reminders that leave time to act</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Spending by category, month against month</li>
-        </ul>
-      </div>
-      <div class="f-visual reveal"><div class="phone"><img src="assets/home.png" alt="Zadi home screen showing combined spend and upcoming due dates" width="1290" height="2796"></div></div>
+<section class="section" id="app">
+  <div class="wrap app-grid">
+    <div class="phones">
+      <div class="phone"><img loading="lazy" decoding="async" src="assets/home.webp" alt="Zadi's home screen in English: AED 3,469 spent this month across four cards, with three payments due soon" width="720" height="1560"></div>
+      <div class="phone"><img loading="lazy" decoding="async" src="assets/arabic.webp" alt="The same home screen in Arabic, laid out from right to left" width="720" height="1560"></div>
     </div>
-
-    <div class="feature-row">
-      <div class="f-copy reveal">
-        <h3>The right card, before you pay</h3>
-        <p>At the till, tell Zadi what you are buying. It ranks your cards for that purchase and shows the answer in dirhams.</p>
-        <ul class="f-list">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Category bonuses, caps and card limits all accounted for</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Miles and cashback compared in dirham value, so 5x miles stops beating 4% cash on name alone</li>
-        </ul>
-      </div>
-      <div class="f-visual reveal"><div class="phone"><img loading="lazy" decoding="async" src="assets/which.png" alt="Zadi recommending which card to use for a dining purchase" width="1290" height="2796"></div></div>
-    </div>
-
-    <div class="feature-row">
-      <div class="f-copy reveal">
-        <h3>The money you didn't have to lose</h3>
-        <p>Zadi counts what the wrong card cost you: the gap between the rewards you earned and the rewards your own wallet could have earned.</p>
-        <ul class="f-list">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Tracked per category over 30 days, 3 months and 6 months</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Counted in AED, so you know what changing the habit is worth</li>
-        </ul>
-      </div>
-      <div class="f-visual reveal"><div class="phone"><img loading="lazy" decoding="async" src="assets/optimize.png" alt="Zadi showing rewards missed by using the wrong card" width="1290" height="2796"></div></div>
-    </div>
-
-    <div class="feature-row">
-      <div class="f-copy reveal">
-        <h3>Every card's payment in one place</h3>
-        <p>Settle gathers every card's amount due into one list and marks off what you have paid, so the month takes one look instead of three banking apps.</p>
-        <ul class="f-list">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>The minimum and the full balance on every card, side by side</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Record a payment the moment you make it at your bank, and every balance stays right</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Paying from Zadi itself is on the roadmap and needs a licence first. Even then, money would move bank to bank, never through Zadi</li>
-        </ul>
-      </div>
-      <div class="f-visual reveal"><div class="phone"><img loading="lazy" decoding="async" src="assets/settle.png" alt="Zadi Settle screen listing every card's amount due" width="1290" height="2796"></div></div>
-    </div>
-
-    <div class="feature-row">
-      <div class="f-copy reveal">
-        <h3>The market, measured against you</h3>
-        <p>Discover ranks the cards on the market against how you actually spend, not against a generic profile.</p>
-        <ul class="f-list">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Each card's annual fee is part of the math, so a card only scores high if you'd come out ahead</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Informational, not advice: Zadi shows the numbers and you decide</li>
-        </ul>
-      </div>
-      <div class="f-visual reveal"><div class="phone"><img loading="lazy" decoding="async" src="assets/discover.png" alt="Zadi Discover screen ranking market cards against the user's own spending" width="1290" height="2796"></div></div>
-    </div>
-
-    <div class="feature-row">
-      <div class="f-copy reveal">
-        <h3>Zadi, in Arabic</h3>
-        <p>Switch language once and everything follows: every screen, every date, every dirham amount.</p>
-        <div class="rtl-sample" lang="ar">
-          مرحبًا، عمر. أنفقت 3,469 د.إ هذا الشهر عبر ٤ بطاقات.
-          <small>"Hello, Omar. You spent AED 3,469 this month across 4 cards."</small>
-        </div>
-      </div>
-      <div class="f-visual reveal"><div class="phone"><img loading="lazy" decoding="async" src="assets/arabic.png" alt="Zadi running in Arabic with a fully mirrored right-to-left layout" width="860" height="1864"></div></div>
+    <div>
+      <h2>Built in English and Arabic.</h2>
+      <p class="arabic-line" lang="ar" dir="rtl">مكان واحد لكل بطاقاتك الائتمانية.</p>
+      <dl class="parts">
+        <div><dt>Home</dt><dd>What you spent this month, how much credit you have used, and what is due next.</dd></div>
+        <div><dt>Analytics</dt><dd>Spending by category, month against month.</dd></div>
+        <div><dt>Settle</dt><dd>Every card's minimum and full balance. Record a payment once you have made it at your bank.</dd></div>
+        <div><dt>Optimize</dt><dd>What each category earned, and what your best card would have earned.</dd></div>
+        <div><dt>Discover</dt><dd>Cards on the market, compared against your own spending. Information, not advice.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
-<section id="how" class="steps">
+<section class="section sand" id="how">
   <div class="wrap">
-    <p class="kicker reveal">How it works</p>
-    <h2 class="reveal">Set up in minutes.</h2>
-    <div class="steps-grid">
-      <div class="step reveal">
-        <div class="num">1</div>
-        <h3>Add your cards</h3>
-        <p>Add a card in under a minute: the bank, the last four digits, the limit, the statement and due dates. Direct bank connections through Al Tareq, the Central Bank's open finance rails, come once Zadi is licensed for them, and your login would stay with your bank either way.</p>
-      </div>
-      <div class="step reveal">
-        <div class="num">2</div>
-        <h3>Zadi maps your wallet</h3>
-        <p>Every card's balance, limit, due date and reward program lands in one place and stays current. Spending sorts itself into categories.</p>
-      </div>
-      <div class="step reveal">
-        <div class="num">3</div>
-        <h3>Zadi keeps watch</h3>
-        <p>Reminders arrive before every due date. The best-card answer is a tap away. Mark a card settled the moment you pay it, and the numbers follow.</p>
-      </div>
+    <h2>You add the cards. Zadi does the maths.</h2>
+    <ol class="steps">
+      <li><h3>Add each card</h3><p>The bank, the last four digits, the limit, and the statement and due dates. It takes under a minute a card.</p></li>
+      <li><h3>Log what you spend</h3><p>Zadi sorts each purchase into a category, and you can change it.</p></li>
+      <li><h3>Ask before you pay</h3><p>Say what you are buying. Zadi ranks your cards, drops a bonus that has reached its monthly cap, and puts a card near its limit last.</p></li>
+    </ol>
+    <p class="after">You type everything in for now. Direct bank connections would run through Al Tareq, the Central Bank's open finance system, and Zadi needs its own authorisation first.</p>
+  </div>
+</section>
+
+<section class="section navy on-dark" id="demo">
+  <div class="wrap">
+    <div class="demo-head">
+      <h2>See every screen in under two minutes.</h2>
+    </div>
+    <div class="player" id="player">
+      <img loading="lazy" decoding="async" src="assets/home.webp" alt="" width="720" height="1560">
+      <a class="play" href="assets/zadi-walkthrough-wide.mp4?v=20261004"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the demo, 1:52</span></a>
     </div>
   </div>
 </section>
 
-<!-- ================= DEMO ================= -->
-<section id="demo" class="dark demo">
+<section class="section" id="security">
   <div class="wrap">
-    <p class="kicker reveal">The demo</p>
-    <h2 class="reveal">Every screen, explained in under two minutes.</h2>
-    <video id="walkvid" class="reveal" controls playsinline preload="metadata" poster="assets/walk-poster-wide.jpg">
-      <source src="assets/zadi-walkthrough-wide.mp4?v=20261004" type="video/mp4">
-      Your browser does not support embedded video.
-    </video>
-    <script>
-      // Phones get the vertical cut, landscape screens the widescreen one.
-      // Chosen once at load; both files carry the same narration and scenes.
-      (function(){
-        var v = document.getElementById('walkvid');
-        if (matchMedia('(orientation: portrait)').matches) {
-          v.poster = 'assets/walk-poster-v.jpg';
-          v.querySelector('source').src = 'assets/zadi-walkthrough.mp4?v=20261004';
-          v.classList.add('portrait');
-          v.load();
-        }
-      })();
-    </script>
-  </div>
-</section>
-
-<!-- ================= SECURITY ================= -->
-<section id="security">
-  <div class="wrap">
-    <p class="kicker reveal">Security and trust</p>
-    <h2 class="reveal">How Zadi handles your money and your data.</h2>
-    <div class="sec-grid">
-      <div class="sec-card reveal">
-        <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5v5c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5v-5z"/></svg></span>
-        <div>
-          <h3>Your money never touches Zadi</h3>
-          <p>Zadi holds no funds and moves none. Settle records a payment you have already made at your own bank, so nothing leaves an account through us. Payment initiation, once Zadi is licensed for it, would move money from your bank to your card issuer and never through Zadi.</p>
-        </div>
+    <div class="safe-grid">
+      <div class="redacted" role="img" aria-label="A bank card with everything hidden except the bank's name and the last four digits">
+        <div class="redacted-row"><span>ADCB</span><span class="blank">Expiry <i></i></span></div>
+        <div class="pan mono"><i></i><i></i><i></i><span>6307</span></div>
+        <div class="redacted-row"><span class="blank">CVV <i></i></span></div>
       </div>
-      <div class="sec-card reveal">
-        <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-        <div>
-          <h3>Consent you control</h3>
-          <p>Nothing is connected unless you ask for it, and today nothing is: you enter your own cards. When connections arrive through Al Tareq, the Central Bank's own rails, you would approve them at your bank and could revoke them there any time. Your login would stay with your bank, and Zadi would receive only the card data you consented to share.</p>
-        </div>
-      </div>
-      <div class="sec-card reveal">
-        <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span>
-        <div>
-          <h3>Your data stays yours</h3>
-          <p>Every record is isolated to your account with row-level security, encrypted in transit and at rest. Your data is not for sale, and deleting your account deletes it.</p>
-        </div>
-      </div>
-      <div class="sec-card reveal">
-        <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9.5 21v-6h5v6"/></svg></span>
-        <div>
-          <h3>Built for the regulated rails</h3>
-          <p>The Central Bank's open finance framework names credit cards in its scope, with consent rules for data sharing and for payment initiation. That framework, and the authorisation it requires, is the route Zadi is working through.</p>
+      <div>
+        <h2>All Zadi sees of your card.</h2>
+        <div class="lists">
+          <div>
+            <h3>You enter</h3>
+            <ul><li>Bank and a nickname</li><li>Last four digits</li><li>Limit, statement and due dates</li><li>Spending and payments</li></ul>
+          </div>
+          <div>
+            <h3>Zadi never asks for</h3>
+            <ul><li>Your full card number</li><li>CVV or PIN</li><li>Bank password</li><li>One-time codes</li></ul>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= TEAM ================= -->
-<section id="team">
-  <div class="wrap">
-    <p class="kicker reveal">The founders</p>
-    <h2 class="reveal">We kept paying late fees with money in the bank.</h2>
-    <p class="lead reveal" style="margin-top:18px">
-      Between us we carry more cards than we like to admit. Zadi is the tool we needed
-      and could not download.
-    </p>
-    <div class="team-grid">
-      <div class="t-card reveal">
-        <img loading="lazy" src="assets/hussein.png" alt="Hussein Tawfik" width="176" height="176">
-        <h3>Hussein Tawfik</h3>
-        <div class="role">Co-founder and CEO</div>
-        <p>13+ years of experience in leading organizations across consulting, technology and consumer goods, including Talabat, BCG, Meta and P&amp;G.</p>
-        <a href="https://linkedin.com/in/hatawfik" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <div class="t-card reveal">
-        <img loading="lazy" src="assets/mostafa.png" alt="Mostafa Asseel" width="176" height="176">
-        <h3>Mostafa Asseel</h3>
-        <div class="role">Co-founder and COO</div>
-        <p>13+ years of experience in leading organizations across e-commerce, retail and technology, including Amazon, Carrefour (MAF), Microsoft and Oracle.</p>
-        <a href="https://www.linkedin.com/in/mostafa-asseel/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+    <div class="promises">
+      <div><h3>It never holds or moves money</h3><p>Settle records a payment you already made at your own bank. Paying from Zadi is on the roadmap and needs a licence first. Even then, money would go from your bank to the card issuer.</p></div>
+      <div><h3>Your records stay yours</h3><p>Only your account can read them, and they are encrypted in transit and at rest. They are not for sale. One button exports everything, another deletes it.</p></div>
+      <div><h3>No bank connection today</h3><p>If connections arrive, you would approve them at your own bank and could cancel them there. Your bank login would stay with your bank. <a href="privacy.html">Read the privacy policy</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<section id="faq" class="faq">
+<section class="section band" id="price">
+  <div class="wrap price-grid">
+    <h2>Free during the beta.</h2>
+    <div class="plan"><h3>Zadi</h3><span class="cost"><span class="mono money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span>0</span></span><p>Your cards and due dates in one place.</p></div>
+    <div class="plan"><h3>Zadi Pro, after the beta</h3><span class="cost"><span class="mono money"><svg class="dh" aria-hidden="true"><use href="#dirham"/></svg><span class="sr">AED </span>39</span> a month</span><p>The full optimizer and deeper analytics.</p></div>
+  </div>
+</section>
+
+<section class="section" id="team">
   <div class="wrap">
-    <p class="kicker reveal">FAQ</p>
-    <h2 class="reveal">Questions people ask us.</h2>
-    <div class="faq-list reveal">
+    <div class="due-head">
+      <h2>We kept paying late fees with money in the bank.</h2>
+      <p class="lede">Between us we carry more cards than we like to admit. Zadi is the tool we needed and could not download.</p>
+    </div>
+    <div class="team">
+    <div class="person">
+      <img loading="lazy" src="assets/hussein.webp" alt="Hussein Tawfik" width="320" height="320">
+      <div>
+      <h3>Hussein Tawfik</h3>
+      <p class="role">Co-founder and CEO</p>
+      <p>13+ years of experience in leading organizations across consulting, technology and consumer goods, including Talabat, BCG, Meta and P&amp;G.</p>
+      <a href="https://linkedin.com/in/hatawfik" target="_blank" rel="noopener">Hussein on LinkedIn</a>
+      </div>
+    </div>
+    <div class="person">
+      <img loading="lazy" src="assets/mostafa.webp" alt="Mostafa Asseel" width="320" height="320">
+      <div>
+      <h3>Mostafa Asseel</h3>
+      <p class="role">Co-founder and COO</p>
+      <p>13+ years of experience in leading organizations across e&#8209;commerce, retail and technology, including Amazon, Carrefour (MAF), Microsoft and Oracle.</p>
+      <a href="https://www.linkedin.com/in/mostafa-asseel/" target="_blank" rel="noopener">Mostafa on LinkedIn</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sand" id="faq">
+  <div class="wrap faq-grid">
+    <h2>Questions people ask us.</h2>
+    <div class="faq">
       <details>
-        <summary>Does Zadi connect to my bank account?<span class="mark" aria-hidden="true"></span></summary>
-        <p>Not today. You add each card yourself in about a minute, and Zadi holds no connection to any bank. Direct connections through Al Tareq, the Central Bank's open finance rails, are the plan, and they need Zadi's own authorisation first. When they arrive you would approve access at your own bank and could revoke it there at any time, and Zadi would never see your banking login.</p>
+        <summary>Does Zadi connect to my bank account?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Not today. You add each card yourself in about a minute, and Zadi holds no connection to any bank. Direct connections through Al Tareq, the Central Bank's open finance system, are the plan, and they need Zadi's own authorisation first. You would approve access at your own bank and could cancel it there at any time, and Zadi would never see your banking login.</p>
       </details>
       <details>
-        <summary>Is my money at risk?<span class="mark" aria-hidden="true"></span></summary>
-        <p>No. Zadi never holds or moves money, and it has no access to any account you can pay from. Settle records a payment you already made at your own bank. Payment initiation, once Zadi is licensed for it, would send an instruction you approve at your bank, and the money would move from your bank to the card issuer and never through Zadi.</p>
+        <summary>Is my money at risk?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>No. Zadi never holds or moves money, and it has no access to any account you can pay from. Settle records a payment you already made at your own bank.</p>
       </details>
       <details>
-        <summary>What does it cost?<span class="mark" aria-hidden="true"></span></summary>
-        <p>The core view of your cards and due dates is free. Zadi Pro, with the full optimizer and deeper analytics, is AED 39 per month. During the beta, everything is free.</p>
+        <summary>Is Zadi giving me financial advice?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>No. Zadi shows you information about your own cards: dates, rates and what they earn. It does not provide regulated financial advice, and its card suggestions are informational comparisons.</p>
       </details>
       <details>
-        <summary>Which phones does it work on?<span class="mark" aria-hidden="true"></span></summary>
-        <p>iPhone and Android, in English and Arabic with a fully mirrored right-to-left layout.</p>
+        <summary>What happens after I ask for an invite?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>We email you when your invite is ready. We bring testers in small batches. During the beta Zadi runs inside Expo Go, a free app, so you install that first and open Zadi from it.</p>
       </details>
       <details>
-        <summary>Is Zadi giving me financial advice?<span class="mark" aria-hidden="true"></span></summary>
-        <p>No. Zadi shows you information about your own cards: dates, rates and reward maths. It does not provide regulated financial advice, and card suggestions are informational comparisons of products you already hold.</p>
-      </details>
-      <details>
-        <summary>How do I get in?<span class="mark" aria-hidden="true"></span></summary>
-        <p><a href="join.html">Request an invite</a> and tell us which phone you use. We onboard testers in small batches so every one of them gets our attention.</p>
+        <summary>Which phones does it work on?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>iPhone and Android, in English and Arabic.</p>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ================= CTA ================= -->
-<section class="dark cta">
-  <div class="wrap">
-    <h2 class="reveal">Make every dirham <em>go further</em>.</h2>
-    <p class="lead reveal" style="max-width:52ch">
-      We are onboarding UAE testers in small batches. Tell us which phone you use,
-      and the next invite goes to you.
-    </p>
-    <a class="btn btn-coral reveal" href="join.html">
-      Request an invite
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-    <p class="fine reveal">hello@zadi.ae &middot; United Arab Emirates</p>
+<section class="section join on-dark" id="join">
+  <div class="wrap join-grid">
+    <div>
+      <h2>Make every dirham go further.</h2>
+      <p class="lede">We bring UAE testers in small batches. Tell us which phone you use, and we will email your invite.</p>
+    </div>
+    <form class="form" action="https://formsubmit.co/c198eb1561157e2d598edf47aadbee89" method="POST">
+      <input type="hidden" name="_subject" value="Zadi early access request">
+      <input type="hidden" name="_next" value="https://zadi.ae/thanks.html">
+      <input type="hidden" name="_captcha" value="false">
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+      <fieldset class="field"><legend>Your phone</legend>
+        <div class="radios">
+          <label><input type="radio" name="phone" value="iPhone" required>iPhone</label>
+          <label><input type="radio" name="phone" value="Android">Android</label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="cards">Credit cards you carry <span class="hint">(optional)</span></label>
+        <select id="cards" name="cards"><option value="" selected>Choose one</option><option>1</option><option>2</option><option>3</option><option>4 or more</option></select>
+      </div>
+      <button class="btn btn-coral" type="submit">Request an invite</button>
+      <p class="fine">We use your details to send the invite and nothing else. <a href="privacy.html">Privacy policy</a></p>
+    </form>
   </div>
 </section>
 
+</div>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div class="foot-col">
-      <a class="brand" href="#top"><img src="assets/zadi-mark.png" alt=""><strong>Zadi</strong></a>
-      <p>Every credit card you own, one app that thinks about all of them.</p>
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="brand" href="#top"><svg viewBox="0 0 112 112" aria-hidden="true"><rect class="field" width="112" height="112" rx="26"/><rect x="27" y="14" width="58" height="40" rx="9" fill="#FAF8F4" opacity=".35"/><rect x="27" y="28" width="58" height="40" rx="9" fill="#FAF8F4" opacity=".6"/><rect x="27" y="42" width="58" height="40" rx="9" fill="#FAF8F4"/></svg>Zadi</a>
+      <div class="foot-links">
+        <a href="#how">How it works</a><a href="#security">Security</a><a href="#team">Founders</a><a href="privacy.html">Privacy</a><a href="mailto:hello@zadi.ae">hello@zadi.ae</a>
+      </div>
     </div>
-    <div class="foot-col">
-      <p style="margin-top:0"><a href="#product">Product</a><br><a href="#how">How it works</a><br><a href="#security">Security</a><br><a href="#faq">FAQ</a><br><a href="privacy.html">Privacy</a></p>
-    </div>
-    <div class="foot-col">
-      <p style="margin-top:0"><a href="mailto:hello@zadi.ae">hello@zadi.ae</a><br><a href="https://linkedin.com/in/hatawfik" target="_blank" rel="noopener">Hussein on LinkedIn</a><br><a href="https://www.linkedin.com/in/mostafa-asseel/" target="_blank" rel="noopener">Mostafa on LinkedIn</a></p>
-    </div>
-  </div>
-  <div class="wrap legal">
-    Zadi is an information tool. It does not provide regulated financial advice, and it never holds or moves customer funds.
-    &copy; 2026 Zadi &middot; United Arab Emirates &middot; <a href="privacy.html">Privacy policy</a>
+    <p class="legal">Zadi is an information tool. It does not provide regulated financial advice, and it never holds or moves customer funds. &copy; 2026 Zadi, United Arab Emirates.</p>
   </div>
 </footer>
 
-<script>
-  // Sticky nav shadow + mobile menu
-  var header = document.querySelector('header');
-  var menuBtn = document.querySelector('.menu-btn');
-  addEventListener('scroll', function(){ header.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
-  menuBtn.addEventListener('click', function(){
-    var open = header.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open);
-  });
-  document.querySelectorAll('.mobile-panel a').forEach(function(a){
-    a.addEventListener('click', function(){ header.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
-  });
-
-  // Scroll reveal
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-</script>
-
+<script src="assets/site.js"></script>
 </body>
 </html>
